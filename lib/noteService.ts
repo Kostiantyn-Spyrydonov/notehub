@@ -12,7 +12,7 @@ interface FetchNotesResponse {
 }
 
 const NOTES_URL = "https://notehub-public.goit.study/api/notes";
-const TOKEN = import.meta.env.VITE_NOTEHUB_TOKEN;
+const TOKEN = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 
 export async function fetchNotes({
   search,

@@ -2,9 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import css from "./NoteForm.module.css";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { useId } from "react";
-import { NOTE_TAGS, type NewNote } from "../../types/note";
+import { NOTE_TAGS, type NewNote } from "@/types/note";
 import * as Yup from "yup";
-import { createNote } from "../../services/noteService";
+import { createNote } from "@/lib/noteService";
 
 interface NoteFormProps {
   onClose: () => void;

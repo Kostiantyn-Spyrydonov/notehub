@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { Note } from "../../types/note";
+import type { Note } from "@/types/note";
 import css from "./NoteList.module.css";
-import { deleteNote } from "../../services/noteService";
+import { deleteNote } from "@/lib/noteService";
+import Link from "next/link";
 
 interface NoteListProps {
   notes: Note[];
@@ -29,6 +30,7 @@ export default function NoteList({ notes }: NoteListProps) {
           <p className={css.content}>{content}</p>
           <div className={css.footer}>
             <span className={css.tag}>{tag}</span>
+            <Link href="/{id}">View details</Link>
             <button
               className={css.button}
               type="button"
