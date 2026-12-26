@@ -9,8 +9,8 @@ export default function Footer() {
           <p>Developer: Kostiantyn Spyrydonov</p>
           <p>
             Contact us:{" "}
-            <a href="mailto:konstantinman25@gmail.com">
-              konstantinman25@gmail.com
+            <a href="mailto:kostiantynspyrydonov@gmail.com">
+              kostiantynspyrydonov@gmail.com
             </a>
           </p>
         </div>
