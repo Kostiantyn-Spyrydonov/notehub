@@ -9,12 +9,14 @@
   background-color: #ffffff;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  width: 90%;
 }
 
 .item {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  overflow-wrap: anywhere;
 }
 
 .header {

@@ -30,7 +30,9 @@ export default function NoteList({ notes }: NoteListProps) {
           <p className={css.content}>{content}</p>
           <div className={css.footer}>
             <span className={css.tag}>{tag}</span>
-            <Link href={`/notes/${id}`}>View details</Link>
+            <Link className={css.link} href={`/notes/${id}`}>
+              View details
+            </Link>
             <button
               className={css.button}
               type="button"
