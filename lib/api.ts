@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { Note, NewNote } from "../types/note";
+import type { Note, NewNote } from "@/types/note";
 
 interface FetchNotesParams {
   search: string;
@@ -34,6 +34,13 @@ export async function createNote(newNote: NewNote): Promise<Note> {
 
 export async function deleteNote(id: string): Promise<Note> {
   const response = await axios.delete<Note>(`${NOTES_URL}/${id}`, {
+    headers: { Authorization: `Bearer ${TOKEN}` },
+  });
+  return response.data;
+}
+
+export async function fetchNoteById(id: string): Promise<Note> {
+  const response = await axios.get<Note>(`${NOTES_URL}/${id}`, {
     headers: { Authorization: `Bearer ${TOKEN}` },
   });
   return response.data;

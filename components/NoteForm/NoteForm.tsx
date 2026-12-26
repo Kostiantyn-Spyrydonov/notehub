@@ -4,7 +4,7 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import { useId } from "react";
 import { NOTE_TAGS, type NewNote } from "@/types/note";
 import * as Yup from "yup";
-import { createNote } from "@/lib/noteService";
+import { createNote } from "@/lib/api";
 
 interface NoteFormProps {
   onClose: () => void;
