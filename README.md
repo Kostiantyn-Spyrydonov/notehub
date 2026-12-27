@@ -1,78 +1,114 @@
-# React + TypeScript + Vite
+# NoteHub 📝
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, responsive web app for managing personal notes — create, search, read
+and delete them from any device.
 
-Currently, two official plugins are available:
+🌐 **[Live Demo](https://notehub-six-eta.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat&logo=reactquery&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat&logo=axios&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
-## React Compiler
+## 📌 About
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+NoteHub keeps your notes in one place. Browse them page by page, find the right
+one by keyword, open it on its own page, or add a new one in a couple of clicks.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+The project started as a single-page **React + Vite** app and was then migrated
+to **Next.js** with server-side rendering.
 
-## Expanding the ESLint configuration
+## 🚀 Key Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Instant Search** — Debounced keyword search without page reloads.
+- **Note Management** — Create notes in a modal with a validated form, and
+  delete them in one click.
+- **Note Pages** — Every note has its own link: `/notes/[id]`.
+- **Server-Side Rendering** — Notes are already in the first HTML, thanks to
+  prefetching and cache hydration.
+- **Clear Feedback** — Loading states, error pages and toast notifications.
+- **Responsive Design** — Adapts to phones, tablets and desktops.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠 Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Core:** Next.js (App Router), React, TypeScript
+- **Styling:** CSS Modules
+- **Code Quality:** ESLint, Prettier
+- **Key Libraries:**
+  - `TanStack Query` (Data Fetching & Caching)
+  - `Axios` (API Communication)
+  - `Formik` + `Yup` (Forms & Validation)
+  - `React Paginate` (Pagination)
+  - `React Hot Toast` (User Notifications)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ⚡ How It Works
 
+1. 🖥 **Server** — requests the notes from the API and puts them in the cache.
+2. 📦 **Hydration** — sends the page to the browser together with that cache.
+3. 🌍 **Browser** — shows the notes right away, then handles search, pagination,
+   creating and deleting.
+
+## 📂 Project Structure
+
+```text
+notehub/
+├── app/          # Pages, layout, loading and error states
+├── components/   # UI components with their styles
+├── lib/          # API requests
+└── types/        # Shared TypeScript types
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 💻 Run Locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+> 🔑 You need **Node.js 24+** and an access token for the
+> [NoteHub API](https://notehub-public.goit.study/api/docs).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Kostiantyn-Spyrydonov/notehub.git
+```
+
+2. Navigate to project folder:
+
+```bash
+cd notehub
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Create a `.env` file and add your token:
+
+```bash
+NEXT_PUBLIC_NOTEHUB_TOKEN=your_token
+```
+
+5. Start development server:
+
+```bash
+npm run dev
+```
+
+6. Open in browser:
 
 ```
+http://localhost:3000
+```
+
+> ⚠️ **Note:** the `NEXT_PUBLIC_` prefix makes the token visible in the browser.
+> Use it only with test notes.
+
+## 👨‍💻 Author
+
+**[Kostiantyn Spyrydonov](https://github.com/Kostiantyn-Spyrydonov)**
+
+---
+
+> 💡 _Note: Built as a learning project to practise Next.js, SSR and TanStack
+> Query._
