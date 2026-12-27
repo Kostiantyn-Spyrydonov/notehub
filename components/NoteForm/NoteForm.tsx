@@ -5,6 +5,7 @@ import { useId } from "react";
 import { NOTE_TAGS, type NewNote } from "@/types/note";
 import * as Yup from "yup";
 import { createNote } from "@/lib/api";
+import toast from "react-hot-toast";
 
 interface NoteFormProps {
   onClose: () => void;
@@ -36,6 +37,9 @@ export default function NoteForm({ onClose }: NoteFormProps) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes"] });
       onClose();
+    },
+    onError: () => {
+      toast.error("Could not create the note. Please try again.");
     },
   });
 

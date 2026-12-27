@@ -3,6 +3,7 @@ import type { Note } from "@/types/note";
 import css from "./NoteList.module.css";
 import { deleteNote } from "@/lib/api";
 import Link from "next/link";
+import toast from "react-hot-toast";
 
 interface NoteListProps {
   notes: Note[];
@@ -15,6 +16,9 @@ export default function NoteList({ notes }: NoteListProps) {
     mutationFn: deleteNote,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes"] });
+    },
+    onError: () => {
+      toast.error("Could not delete the note. Please try again.");
     },
   });
 

@@ -4,6 +4,7 @@ import "./global.css";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import TanStackProvider from "@/components/TanStackProvider/TanStackProvider";
+import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
   title: "NoteHub",
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <Header />
           {children}
           <Footer />
+          <Toaster />
         </TanStackProvider>
       </body>
     </html>
