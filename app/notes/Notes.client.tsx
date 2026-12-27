@@ -23,6 +23,7 @@ export default function NotesClient() {
     queryKey: ["notes", search, page],
     queryFn: () => fetchNotes({ search, page }),
     placeholderData: keepPreviousData,
+    staleTime: 30 * 1000,
   });
 
   const totalPages = data?.totalPages ?? 0;
